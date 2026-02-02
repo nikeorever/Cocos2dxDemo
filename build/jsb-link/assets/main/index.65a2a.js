@@ -44,7 +44,7 @@ window.__require = function e(t, n, r) {
         text: "\u4f60\u597d\uff0c2\u4e16\u754c!"
       },
       onLoad: function onLoad() {
-        this.label.string = "Lenox88888888";
+        this.label.string = "44444Lenox";
         console.log(this.node);
         console.log(this.button);
         this.node.children[4].on("click", function(button) {

@@ -1,7 +1,19 @@
+def props = new Properties()
+def localPropsFile = file("local.properties")
+
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { props.load(it) }
+}
+
+def cocosSdkDir = props.getProperty("cocos.sdk.dir")
+
+if (cocosSdkDir == null) {
+    throw new GradleException("cocos.sdk.dir not defined in local.properties")
+}
+
+gradle.ext.cocosSdkDir = cocosSdkDir
+
 include ':libcocos2dx',':instantapp'
-project(':libcocos2dx').projectDir = new File("${System.getenv("COCOS_X_ROOT")}/cocos/platform/android/libcocos2dx")
+project(':libcocos2dx').projectDir = new File("${gradle.ext.cocosSdkDir}/cocos/platform/android/libcocos2dx")
 include ':hello_world'
 project(':hello_world').projectDir = new File(settingsDir, 'app')
-
-// /Applications/Cocos/Creator/2.4.13/CocosCreator.app/Contents/Resources/cocos2d-x/
-// System.getenv("COCOS_X_ROOT")

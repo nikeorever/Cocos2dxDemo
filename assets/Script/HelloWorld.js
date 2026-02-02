@@ -16,7 +16,7 @@ cc.Class({
 
     // use this for initialization
     onLoad: function () {
-        this.label.string = "Lenox88888888";
+        this.label.string = "44444Lenox";
         console.log(this.node);
 
         console.log(this.button);

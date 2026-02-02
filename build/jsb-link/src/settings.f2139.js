@@ -19,6 +19,6 @@ window._CCSettings = {
     jsList: [],
     bundleVers: {
         internal: "cb4f5",
-        main: "dff84"
+        main: "65a2a"
     }
 };
